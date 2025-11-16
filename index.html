@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 65th Birthday, Bernice!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">Bernice's 65th</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#messages" class="nav-link">Messages</a></li>
+            </ul>
+            <button class="nav-cta" onclick="scrollToSection('messages')">Leave a Message</button>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Happy 65th Birthday, Bernice!</h1>
+            <p class="hero-subtitle">Counting down to the big day</p>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+            <button class="hero-cta" onclick="scrollToSection('messages')">Send Bernice Your Wishes</button>
+        </div>
+        <canvas id="confetti-canvas"></canvas>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Bernice</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="images/portrait/bernice.jpeg" alt="Bernice" class="portrait-image">
+                </div>
+                <div class="about-text">
+                    <p class="about-bio">
+                        Bernice loves music, brings life to every family gathering, and has an amazing ability to move a room when she speaks. Her bubbly, joyful personality brightens every space she enters.
+                    </p>
+                    <p class="about-bio">
+                        As he celebrates this milestone birthday, we honor the incredible impact he has made on all our lives. Here's to 65 years of joy, laughter, and unforgettable moments!
+                    </p>
+                    <button class="cta-button" onclick="scrollToSection('messages')">Wish Bernice a Happy Birthday</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Life Moments</h2>
+            <div class="carousel-container">
+                <button class="carousel-btn carousel-btn-prev" id="prevBtn" aria-label="Previous image">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                <div class="carousel-wrapper">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide">
+                            <img src="images/gallery/image01.jpeg" alt="Memory 1" class="gallery-image">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="images/gallery/image02.jpeg" alt="Memory 2" class="gallery-image">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="images/gallery/image03.jpeg" alt="Memory 3" class="gallery-image">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="images/gallery/image04.jpeg" alt="Memory 4" class="gallery-image">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="images/gallery/image05.jpeg" alt="Memory 5" class="gallery-image">
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn carousel-btn-next" id="nextBtn" aria-label="Next image">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="carousel-indicators" id="carouselIndicators"></div>
+            <button class="cta-button gallery-cta" onclick="scrollToSection('messages')">Leave Your Message for Bernice</button>
+        </div>
+    </section>
+
+    <!-- Messages Section -->
+    <section id="messages" class="messages">
+        <div class="container">
+            <h2 class="section-title">Leave a Message for Bernice</h2>
+            <div class="message-board">
+                <form class="message-form" id="messageForm" onsubmit="event.preventDefault(); sendMessage();">
+                    <!-- Honeypot field for bot detection (hidden from users) -->
+                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" style="position: absolute; left: -9999px;" aria-hidden="true">
+                    
+                    <div class="message-input-row">
+                        <input 
+                            type="text" 
+                            id="nameInput" 
+                            class="name-input" 
+                            placeholder="Your name *"
+                            maxlength="50"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+                    <div class="message-input-container">
+                        <textarea 
+                            id="messageInput" 
+                            class="message-input" 
+                            placeholder="Write your birthday wishes for Bernice here..."
+                            rows="4"
+                            maxlength="1000"
+                            required
+                        ></textarea>
+                        <button type="submit" class="send-button" id="sendButton">
+                            <span>Send</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="message-info">
+                        <span class="char-count" id="charCount">0 / 1000 characters</span>
+                    </div>
+                </form>
+                <div class="messages-list" id="messagesList">
+                    <!-- Messages will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">Made with love for Bernice's 65th Birthday by Kirkdale Digital</p>
+            <a href="#messages" class="footer-cta" onclick="scrollToSection('messages'); return false;">Send a Message →</a>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        
+        // Firebase configuration - Replace with your config
+        const firebaseConfig = {
+            apiKey: "AIzaSyANbnaYRa5n2ClmFwcPuD8Yj2En2xXnWDI",
+            authDomain: "birthday-tribute-7903c.firebaseapp.com",
+            projectId: "birthday-tribute-7903c",
+            storageBucket: "birthday-tribute-7903c.firebasestorage.app",
+            messagingSenderId: "799024723540",
+            appId: "1:799024723540:web:7cece035aa8cdbff0e5fc1"
+        };
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        
+        // Make Firebase available globally
+        window.firebaseApp = app;
+        window.firebaseDb = db;
+        window.firebaseCollection = collection;
+        window.firebaseAddDoc = addDoc;
+        window.firebaseQuery = query;
+        window.firebaseOrderBy = orderBy;
+        window.firebaseOnSnapshot = onSnapshot;
+        window.firebaseServerTimestamp = serverTimestamp;
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
