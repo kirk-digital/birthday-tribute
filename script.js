@@ -207,7 +207,7 @@ function initFirebaseMessages() {
     // Set up real-time listener and store unsubscribe function
     unsubscribeMessages = window.firebaseOnSnapshot(q, (snapshot) => {
         if (snapshot.empty) {
-            messagesList.innerHTML = '<div class="empty-messages">No messages yet. Be the first to wish John a happy birthday!</div>';
+            messagesList.innerHTML = '<div class="empty-messages">No messages yet. Be the first to wish Bernice a happy birthday!</div>';
             return;
         }
 
